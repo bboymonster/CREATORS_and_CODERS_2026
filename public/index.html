@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Повод зайти — прототип гостевого сервиса Дома культуры «ГЭС-2» и аналитического хаба.">
+  <meta name="theme-color" content="#f4f3ed">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+  <title>Повод зайти · ГЭС–2</title>
+</head>
+<body>
+  <a class="skip" href="#main">К основному содержанию</a>
+  <header class="site-head">
+    <div class="shell topbar">
+      <a class="wordmark" href="/" aria-label="Повод зайти, главная"><span>ГЭС–2</span><b></b><small>Повод<br>зайти</small></a>
+      <nav aria-label="Разделы">
+        <a href="/inside" data-nav="inside">Я уже здесь</a>
+        <a href="/plan" data-nav="plan">Планирую визит</a>
+        <a href="/hub" data-nav="hub" class="hub-link"><span class="hub-mark" aria-hidden="true"></span> <span>Аналитика</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <noscript><div class="shell">Для анкеты, планировщика и аналитики включите JavaScript в браузере. <a href="https://ges-2.org/calendar">Календарь «ГЭС-2»</a> доступен на официальном сайте.</div></noscript>
+  <footer class="site-foot">
+    <div class="shell footer-inner"><span class="footer-brand">ГЭС–2 <span> / </span> Повод зайти</span><span>Проект по кейсу Дома культуры</span><div><button type="button" class="plain-link" data-privacy>Мои данные</button><a href="https://ges-2.org" target="_blank" rel="noopener">ges-2.org</a></div></div>
+  </footer>
+  <dialog id="privacy" class="dialog" aria-labelledby="privacy-title">
+    <div class="dialog-top"><h2 id="privacy-title">Мои данные</h2><form method="dialog"><button class="icon-button" aria-label="Закрыть">×</button></form></div>
+    <p>После сохранения ответа этот браузер получает случайный код. Он помогает не считать повторный ответ за тот же день новым и показывает сохранённый маршрут. Email сохраняется только при отдельном согласии.</p>
+    <p>Можно удалить ответы, маршрут и согласие, связанные с этим браузером.</p>
+    <div class="dialog-actions"><button class="button secondary" type="button" id="forget">Удалить мои данные</button></div>
+    <p id="privacy-status" class="feedback" role="status"></p>
+  </dialog>
+</body>
+</html>

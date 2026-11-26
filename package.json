@@ -1,0 +1,8 @@
+{
+  "name": "ges2-povod-zayti",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": { "start": "node --disable-warning=ExperimentalWarning src/server.js", "test": "node --disable-warning=ExperimentalWarning --test" }
+}
