@@ -45,6 +45,49 @@ export async function api(path, data) {
   return payload;
 }
 
+function showWelcome() {
+  if (location.hash || typeof HTMLDialogElement === 'undefined' || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
+
+  const marker = 'ges2_welcome_seen=1';
+  const hasSeenWelcome = () => document.cookie.split(';').some(cookie => cookie.trim() === marker);
+  try {
+    if (hasSeenWelcome()) return;
+    const secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `${marker}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+    if (!hasSeenWelcome()) return;
+  } catch {
+    return;
+  }
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches) return;
+
+  const welcome = document.createElement('dialog');
+  welcome.className = 'welcome';
+  welcome.setAttribute('aria-label', 'Вступление «Повод зайти»');
+  welcome.innerHTML = `
+    <div class="welcome-panel welcome-panel-left" aria-hidden="true"></div>
+    <div class="welcome-panel welcome-panel-right" aria-hidden="true"></div>
+    <div class="welcome-lockup" aria-hidden="true">
+      <div class="welcome-mark">${icon('spark', 32)}</div>
+      <p class="welcome-title">Повод<br>зайти.</p>
+    </div>
+    <form method="dialog" class="welcome-controls"><button autofocus>Пропустить</button></form>`;
+
+  const close = () => welcome.close();
+  welcome.querySelector('.welcome-panel').addEventListener('animationend', close, { once: true });
+  motion.addEventListener('change', close);
+  const timeout = setTimeout(close, 2300);
+  welcome.addEventListener('close', () => {
+    clearTimeout(timeout);
+    motion.removeEventListener('change', close);
+    welcome.remove();
+  }, { once: true });
+
+  document.body.append(welcome);
+  welcome.showModal();
+}
+
 function home() {
   main.innerHTML = `<div class="shell">
     <section class="hero" aria-labelledby="home-title">
@@ -76,6 +119,7 @@ function home() {
     </section>
     <div class="access-row"><span>С 1 декабря вход свободный. На отдельные события нужны билет или регистрация.</span><a href="${official}/accessibility" target="_blank" rel="noopener">Доступность</a></div>
   </div>`;
+  showWelcome();
 }
 
 function formatCalendar(plan) {
